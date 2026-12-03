@@ -1,0 +1,22 @@
+# 权重与数据不进仓库
+artifacts/
+models/
+data/*.csv
+
+# 由 prepare_data.py 生成
+data/train.txt
+data/dev.txt
+data/test.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
