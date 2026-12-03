@@ -12,8 +12,8 @@
     data/test.txt       约 1 份
 
 用法：
-    python -m data.prepare_data            # 每标签上限默认 6000
-    python -m data.prepare_data --per-tag 3000
+    python -m data.prepare_data            # 每标签上限默认 3000
+    python -m data.prepare_data --per-tag 6000   # 想用更大样本时
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def clean_title(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def prepare(top_n: int = 20, per_tag: int = 6000, seed: int = 42) -> None:
+def prepare(top_n: int = 20, per_tag: int = 3000, seed: int = 42) -> None:
     questions = pd.read_csv(DATA_DIR / "Questions.csv", usecols=["Id", "Title"], encoding="latin-1")
     tags = pd.read_csv(DATA_DIR / "Tags.csv", encoding="latin-1")
 
@@ -84,7 +84,7 @@ def prepare(top_n: int = 20, per_tag: int = 6000, seed: int = 42) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="StackSample → 多标签 txt 数据")
     parser.add_argument("--top-n", type=int, default=20, help="保留多少个高频标签")
-    parser.add_argument("--per-tag", type=int, default=6000, help="每个标签最多采样多少条")
+    parser.add_argument("--per-tag", type=int, default=3000, help="每个标签最多采样多少条")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     prepare(args.top_n, args.per_tag, args.seed)

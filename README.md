@@ -31,7 +31,8 @@
 
 StackSample（StackOverflow 问答的公开采样）里的 `Questions.csv` + `Tags.csv`：
 
-- 原始约 3.6 GB，百万级问题；按标签频次取 **Top-20** 技术栈，每标签最多采样 3,000 条后去重。
+- `Questions.csv`（约 1.9 GB）+ `Tags.csv`（约 65 MB），百万级问题；按标签频次取 **Top-20**
+  技术栈，每标签最多采样 3,000 条后去重。
 - 划分 **92,744 / 11,593 / 11,594**（8:1:1），平均 **1.58 个标签/条**，55.5% 的样本只有 1 个标签。
 - 标题长度（词）中位 8、95 分位 15，因此 `max_len=64`（token）足够，不浪费算力。
 
@@ -44,8 +45,8 @@ StackSample（StackOverflow 问答的公开采样）里的 `Questions.csv` + `Ta
 ```bash
 # 1) 从 Kaggle 下载 StackSample，把 Questions.csv / Tags.csv 放到 data/
 # 2) 生成 class.txt 与 train/dev/test.txt
-python -m data.prepare_data --per-tag 3000
-python -m data.eda          # 重新画分布图
+python -m data.prepare_data            # 默认每标签 3000 条
+python -m data.eda                     # 重新画分布图
 ```
 
 ## 快速开始
